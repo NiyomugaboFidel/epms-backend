@@ -28,10 +28,10 @@ app.use(cors(corsOptions));
 app.use(bodyParser.json());
 
 // Routes
-app.use("/auth", authRoutes);
-app.use("/employee", employeeRoutes);
-app.use("/department", departmentRoutes);
-app.use("/salary", salaryRoutes);
+app.use(authRoutes);
+app.use(departmentRoutes);
+app.use(employeeRoutes);
+app.use(salaryRoutes);
 
 db.connect(err => {
   if (err) console.error("MySQL connection failed:", err);
