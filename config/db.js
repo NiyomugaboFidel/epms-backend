@@ -12,19 +12,19 @@ const  db= mysql2.createConnection({
 })
 
 
-db.connect((err)=>{
-    if(err){
-        console.error("Failed to connect to database:", err.message);
-        console.error("Connection details:", {
-            host: process.env.DB_HOST,
-            port: process.env.DB_PORT,
-            user: process.env.DB_USER,
-            database: process.env.DB_NAME
-        });
-        return
-    }
+// db.connect((err)=>{
+//     if(err){
+//         console.error("Failed to connect to database:", err.message);
+//         console.error("Connection details:", {
+//             host: process.env.DB_HOST,
+//             port: process.env.DB_PORT,
+//             user: process.env.DB_USER,
+//             database: process.env.DB_NAME
+//         });
+//         return
+//     }
 
-    console.log("Mysql database connected successfully.")
-})
+//     console.log("Mysql database connected successfully.")
+// })
 
 export default db;

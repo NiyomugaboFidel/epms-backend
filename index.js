@@ -1,21 +1,19 @@
-import express  from "express";
+import express from "express";
 import cors from "cors";
 import bodyParser from "body-parser";
 import dotenv from "dotenv";
 import db from "./config/db.js";
-import employeeRoutes from "./routes/employee.js"
-import departmentRoutes from "./routes/department.js"
-import salaryRoutes from "./routes/salary.js"
-import authRoutes from "./routes/auth.js"
+import employeeRoutes from "./routes/employee.js";
+import departmentRoutes from "./routes/department.js";
+import salaryRoutes from "./routes/salary.js";
+import authRoutes from "./routes/auth.js";
 
 dotenv.config();
-
 const app = express();
-const port = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5000;
 
-// CORS configuration for deployment
 const corsOptions = {
-   origin: [
+  origin: [
     "http://localhost:3000",
     "http://localhost:5173",
     "http://localhost:8080",
@@ -26,15 +24,18 @@ const corsOptions = {
   allowedHeaders: ["Content-Type", "Authorization"]
 };
 
+app.use(cors(corsOptions));   
 app.use(bodyParser.json());
-app.use(cors(corsOptions));
-app.use(authRoutes);
-app.use(departmentRoutes);
-app.use(employeeRoutes);
-app.use(salaryRoutes);
 
+// Routes
+app.use("/auth", authRoutes);
+app.use("/employee", employeeRoutes);
+app.use("/department", departmentRoutes);
+app.use("/salary", salaryRoutes);
 
-app.listen(port,()=>{
- 
-    console.log(`Server is running on port ${port}`);
+db.connect(err => {
+  if (err) console.error("MySQL connection failed:", err);
+  else console.log("MySQL connected successfully");
+
+  app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 });
