@@ -15,7 +15,12 @@ const port = process.env.PORT || 5000;
 
 // CORS configuration for deployment
 const corsOptions = {
-  origin: "*",
+   origin: [
+    "http://localhost:3000",
+    "http://localhost:5173",
+    "http://localhost:8080",
+    "https://epms-frontend-kappa.vercel.app"
+  ],
   credentials: true,
   methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
   allowedHeaders: ["Content-Type", "Authorization"]
